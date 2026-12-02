@@ -984,6 +984,301 @@ html[data-theme="light"] pre {
   max-height: 410px;
 }
 
+/* =========================================================
+   Social Worker License Exam Studio
+   ========================================================= */
+.sw-studio {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+}
+
+.sw-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sw-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sw-countdown-pill input[type="date"] {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.18rem 0.4rem;
+}
+
+.sw-countdown-pill strong {
+  color: var(--accent-amber);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.sw-quiz-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.sw-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sw-question-card {
+  padding: 1.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+
+.sw-subject-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  color: #06101c;
+  background: linear-gradient(135deg, var(--accent), var(--accent-emerald));
+  margin-bottom: 0.85rem;
+}
+
+.sw-q-text {
+  margin: 0 0 1.15rem;
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+.sw-options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sw-opt-btn {
+  text-align: left;
+  padding: 0.82rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+}
+
+.sw-opt-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.sw-opt-btn.correct {
+  border-color: var(--accent-emerald);
+  background: rgba(52, 211, 153, 0.18);
+}
+
+.sw-opt-btn.wrong {
+  border-color: #fb7185;
+  background: rgba(251, 113, 133, 0.18);
+}
+
+.sw-explain {
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.sw-q-actions,
+.sw-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+/* 3D Flashcards */
+.flashcard-stage {
+  perspective: 1100px;
+  max-width: 680px;
+  margin: 0.5rem auto 1rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.flashcard-inner {
+  position: relative;
+  min-height: 250px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-stage.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 1.8rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--bg-elevated) 92%, transparent), color-mix(in srgb, var(--accent) 8%, var(--bg)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  align-items: flex-start;
+  text-align: left;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.fc-title {
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  font-weight: 800;
+  margin: 0.4rem 0 0.7rem;
+}
+
+.fc-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.fc-answer {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+/* 6-Subject Score Simulator */
+.sw-sim-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.sw-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.9rem;
+}
+
+.sw-subj-card {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+
+.sw-subj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.sw-subj-score {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.sw-subj-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+}
+
+.sw-subj-row input[type="range"] {
+  flex: 1;
+}
+
+.sw-note {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Pomodoro */
+.pomo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.2rem 0.5rem;
+  gap: 1.2rem;
+}
+
+.pomo-clock {
+  font-family: var(--font-mono);
+  font-size: clamp(3.4rem, 9vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-emerald));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.05;
+}
+
+.pomo-actions {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.pomo-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.pomo-meta strong {
+  color: var(--accent-amber);
+}
+
 /* Footer */
 .footer {
   margin-top: 5rem;

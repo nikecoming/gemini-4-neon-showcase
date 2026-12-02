@@ -1017,4 +1017,524 @@ function playNote(note) {
     copyCodeBtn.textContent = '已複製 ✓';
     setTimeout(() => (copyCodeBtn.textContent = '複製程式碼'), 1400);
   });
+
+  /* =========================================================
+     7. Social Worker License Exam Studio (社工師國考衝刺工作台)
+     ========================================================= */
+  const SW_QUESTIONS = [
+    {
+      id: 'q1',
+      subject: '社會工作',
+      q: '根據 NASW 社會工作倫理守則與 Reamer 的倫理抉擇原則，當「案主自決權」與「保護生命免受立即嚴重傷害」發生衝突時，社工師應優先考量何者？',
+      options: ['A. 案主自決權絕對優先', 'B. 保護生命與基本生存安全優先', 'C. 機構行政效率優先', 'D. 案主隱私保密絕對優先'],
+      answer: 1,
+      explain: 'Reamer 倫理抉擇順位第 1 順位為「保護生命、健康與基本生存需求」，高於案主自決、保密與遵守機構規定。'
+    },
+    {
+      id: 'q2',
+      subject: '社會工作',
+      q: 'Saleebey 所倡導的「優勢觀點（Strengths Perspective）」強調社工師在評估案主時應秉持下列何種核心立場？',
+      options: ['A. 以 DSM 診斷標籤作為處遇核心', 'B. 每個個人、家庭與社區皆具備潛能、韌性與資源', 'C. 社工師是唯一專家，案主只需配合醫囑', 'D. 聚焦案主過去的創傷與病理缺陷'],
+      answer: 1,
+      explain: '優勢觀點反對過度病理化，認為創傷雖造成痛苦，但也蘊含韌性與機會，並強調案主是自己生命經驗的專家。'
+    },
+    {
+      id: 'q3',
+      subject: '人類行為與社會環境',
+      q: '根據 Erikson 心理社會發展八階段理論，青少年期（約 12–18 歲）的主要發展任務與危機為何？',
+      options: ['A. 勤奮進取 vs. 自卑', 'B. 自我統合（認同）vs. 角色混淆', 'C. 親密 vs. 孤立', 'D. 生產力 vs. 停滯'],
+      answer: 1,
+      explain: '青少年期核心危機為「自我統合 vs. 角色混淆（Identity vs. Role Confusion）」，順利發展將獲得「忠誠（Fidelity）」美德。'
+    },
+    {
+      id: 'q4',
+      subject: '人類行為與社會環境',
+      q: 'Bronfenbrenner 生態系統論中，兒童父母的「職場工時與加班制度」雖未直接包含兒童本人，卻間接影響親子互動品質，此屬於哪一層系統？',
+      options: ['A. 微視系統（Microsystem）', 'B. 中介系統（Mesosystem）', 'C. 外部系統（Exosystem）', 'D. 鉅視系統（Macrosystem）'],
+      answer: 2,
+      explain: '外部系統（Exosystem）指個體並未直接參與其中，但其運作會間接影響個體所處微視系統的環境（如父母工作場所、社區醫療政策）。'
+    },
+    {
+      id: 'q5',
+      subject: '人類行為與社會環境',
+      q: '依附理論（Bowlby & Ainsworth）在陌生情境實驗中，若幼兒在母親離開時極度焦慮，母親回來時卻又想親近又推開抗拒，屬於何種依附類型？',
+      options: ['A. 安全依附', 'B. 逃避型依附', 'C. 矛盾／焦慮抗拒型依附', 'D. 混亂型依附'],
+      answer: 2,
+      explain: '矛盾／焦慮抗拒型（Ambivalent/Resistant）因主要照顧者回應不一致，使幼兒呈現高度分離焦慮且重聚時難以安撫。'
+    },
+    {
+      id: 'q6',
+      subject: '社會工作直接服務',
+      q: '在焦點解決短期治療（SFBT）中，「奇蹟問句（Miracle Question）」的主要功能為何？',
+      options: ['A. 深入挖掘案主童年潛意識創傷', 'B. 協助案主具體描繪問題解決後的正向願景與可觀察目標', 'C. 測試案主是否具備現實感', 'D. 要求案主列出所有失敗經驗'],
+      answer: 1,
+      explain: '奇蹟問句引導案主跳脫問題框架，將抽象期待轉化為具體、微小、可執行的行為改變指標。'
+    },
+    {
+      id: 'q7',
+      subject: '社會工作直接服務',
+      q: '根據 Tuckman 的團體發展五階段模型，成員開始出現意見分歧、權力競爭與對領導者挑戰，處於哪一個階段？',
+      options: ['A. 形成期（Forming）', 'B. 風暴期（Storming）', 'C. 規範期（Norming）', 'D. 執行期（Performing）'],
+      answer: 1,
+      explain: 'Tuckman 五階段為：形成期 → 風暴期（衝突與權力協商）→ 規範期（凝聚力建立）→ 執行期 → 結束期（Adjourning）。'
+    },
+    {
+      id: 'q8',
+      subject: '社會工作直接服務',
+      q: '任務中心模式（Task-Centered Practice）最顯著的實務特徵為何？',
+      options: ['A. 無期限的深度精神分析', 'B. 短期、結構化、與案主共同簽訂具體可執行的任務契約', 'C. 完全不設處遇時間限制', 'D. 僅適用於嚴重精神病患'],
+      answer: 1,
+      explain: '任務中心模式（Reid & Epstein）強調短期（通常 8–12 次）、聚焦案主自陳的標的行為，透過明確任務推動改變。'
+    },
+    {
+      id: 'q9',
+      subject: '社會工作研究方法',
+      q: '關於測量工具的「信度（Reliability）」與「效度（Validity）」關係，下列敘述何者正確？',
+      options: ['A. 高信度必定代表高效度', 'B. 高效度必定具備高信度（信度是效度的必要非充分條件）', 'C. 信度與效度彼此完全獨立', 'D. 質性研究完全不需要討論嚴謹度'],
+      answer: 1,
+      explain: '測得「準」（效度）一定先測得「穩」（信度）；但測得穩（如永遠偏左的體重計）不一定準。故信度是效度的必要非充分條件。'
+    },
+    {
+      id: 'q10',
+      subject: '社會工作研究方法',
+      q: '在單一系統設計（Single-System Design）中，能同時檢驗處遇介入效果與撤除後是否回復基線、具較強內在效度的是哪一種設計？',
+      options: ['A. B 設計', 'B. AB 設計', 'C. ABAB 倒返設計（Reversal Design）', 'D. 橫斷面調查設計'],
+      answer: 2,
+      explain: 'ABAB 設計透過「基線 A → 介入 B → 撤除 A → 再介入 B」排除外生變數干擾，但實務上需考量撤除處遇是否符合倫理。'
+    },
+    {
+      id: 'q11',
+      subject: '社會工作研究方法',
+      q: '欲研究「無家者夜間露宿的真實生活經驗與生存策略」，最適合採用下列哪一種抽樣方法？',
+      options: ['A. 簡單隨機抽樣', 'B. 系統抽樣', 'C. 滾雪球抽樣（Snowball Sampling）', 'D. 分層比例抽樣'],
+      answer: 2,
+      explain: '面對隱藏性或難以取得完整母體清冊的弱勢族群，質性研究常採非機率抽樣中的滾雪球抽樣或立意抽樣。'
+    },
+    {
+      id: 'q12',
+      subject: '社會工作管理',
+      q: '在方案邏輯模式（Logic Model）中，接受親子課程後「家長教養壓力分數顯著下降」，屬於哪一個層次的指標？',
+      options: ['A. 投入（Inputs）', 'B. 產出（Outputs）', 'C. 成效（Outcomes）', 'D. 預算（Budget）'],
+      answer: 2,
+      explain: '產出（Outputs）指服務量（如辦理 10 場、服務 200 人次）；成效（Outcomes）指服務對象在知識、態度、行為或處境上的實際改變。'
+    },
+    {
+      id: 'q13',
+      subject: '社會工作管理',
+      q: 'Kadushin 提出社會工作督導的三大核心功能為下列何者？',
+      options: ['A. 募款、行銷、稽核', 'B. 行政、教育、支持', 'C. 立法、司法、監察', 'D. 診斷、開藥、復健'],
+      answer: 1,
+      explain: 'Kadushin 經典督導三功能：行政功能（確保服務品質與政策落實）、教育功能（提升專業知能）、支持功能（舒緩耗竭與情緒壓力）。'
+    },
+    {
+      id: 'q14',
+      subject: '社會政策與社會立法',
+      q: '依《兒童及少年福利與權益保障法》第 53 條，社工人員執行業務時知悉兒少有遭受遺棄或身心虐待情事，至遲應於多少時間內向直轄市、縣（市）主管機關通報？',
+      options: ['A. 12 小時內', 'B. 24 小時內', 'C. 48 小時內', 'D. 72 小時內'],
+      answer: 1,
+      explain: '兒少權法第 53 條規定責任通報人員知悉後應立即通報，至遲不得超過 24 小時（家暴法、性侵害犯罪防治法、老人福利法責任通報亦多為 24 小時）。'
+    },
+    {
+      id: 'q15',
+      subject: '社會政策與社會立法',
+      q: '依台灣《家庭暴力防治法》，保護令分為哪三種類型？',
+      options: ['A. 臨時、中期、永久保護令', 'B. 通常、暫時、緊急保護令', 'C. 行政、民事、刑事保護令', 'D. 檢察官、警察、社工保護令'],
+      answer: 1,
+      explain: '家暴法規定保護令分為「通常保護令」（效期最長 2 年可延長）、「暫時保護令」及「緊急保護令」（檢察官、警察機關或直轄市縣市主管機關聲請，法院 4 小時內核發）。'
+    }
+  ];
+
+  const SW_FLASHCARDS = [
+    { subject: '社會工作', front: 'Reamer 倫理抉擇 6 大順位（必背口訣）', back: '1. 保護生命與基本生存\n2. 保障基本福祉（免於傷害）\n3. 案主自決與自由\n4. 遵守法律與機構規範\n5. 提升生活品質\n6. 真誠與完全揭露\n※ 原則：基本生存安全 > 案主自決 > 保密與法規' },
+    { subject: '社會工作', front: 'Biestek 專業關係 7 大原則', back: '1. 個別化（Individualization）\n2. 有目的的情感表達\n3. 有控制的情緒涉入\n4. 接納（Acceptance）\n5. 非評斷態度（Nonjudgmental）\n6. 案主自決（Self-determination）\n7. 保密（Confidentiality）' },
+    { subject: '人類行為與社會環境', front: 'Erikson 心理社會發展 8 階段', back: '1. 嬰兒期：信任 vs. 不信任\n2. 幼兒期：自主 vs. 羞怯懷疑\n3. 學齡前：主動 vs. 罪惡感\n4. 學齡期：勤奮 vs. 自卑\n5. 青少年：自我統合 vs. 角色混淆\n6. 成年早期：親密 vs. 孤立\n7. 成年中期：生產力 vs. 停滯\n8. 老年期：自我統整 vs. 絕望' },
+    { subject: '人類行為與社會環境', front: 'Bronfenbrenner 生態系統 5 層次', back: '• 微視系統（Micro）：家庭、學校、同儕\n• 中介系統（Meso）：微視系統間的互動（如親師溝通）\n• 外部系統（Exo）：間接影響（如父母職場、社區資源）\n• 鉅視系統（Macro）：文化價值、意識形態、社會制度\n• 時間系統（Chrono）：生命歷程與歷史變遷' },
+    { subject: '社會工作直接服務', front: '危機處遇 6 步驟（Roberts 7 階段精要）', back: '1. 立即安全與致命性評估\n2. 快速建立信任關係\n3. 釐清核心誘發事件與問題\n4. 處理情緒與提供支持\n5. 探索可行替代方案與資源\n6. 擬定具體行動計畫與後續追蹤' },
+    { subject: '社會工作直接服務', front: '動機式晤談（MI）核心精神 PACE & OARS', back: '精神 PACE：夥伴關係、接納、慈悲、喚起\n技巧 OARS：\n• Open questions 開放式提問\n• Affirmations 肯定\n• Reflections 反映式傾聽\n• Summaries 摘要' },
+    { subject: '社會工作直接服務', front: '社區工作三大模式（Rothman）', back: '1. 地方發展模式（Locality Development）：自助、共識、培育領袖\n2. 社會計畫模式（Social Planning）：專家主導、理性分析、解決特定問題\n3. 社會行動模式（Social Action）：倡議、抗爭、改變權力結構與資源分配' },
+    { subject: '社會工作研究方法', front: '4 種測量尺度（NOIR）', back: '• 名目尺度（Nominal）：分類無順序（性別、宗教）\n• 順序尺度（Ordinal）：有高低無等距（滿意度李克特）\n• 等距尺度（Interval）：有等距無絕對零點（攝氏溫度、IQ）\n• 比率尺度（Ratio）：有絕對零點可做乘除（收入、年齡）' },
+    { subject: '社會工作研究方法', front: '質性研究嚴謹度 4 標準（Lincoln & Guba）', back: '• 可信性（Credibility）↔ 對應量化內在效度\n• 可遷移性（Transferability）↔ 對應外在效度\n• 可靠性（Dependability）↔ 對應信度\n• 可確認性（Confirmability）↔ 對應客觀性' },
+    { subject: '社會工作研究方法', front: '實驗設計內在效度常見威脅', back: '歷史（外部事件）、成熟（自然成長）、測驗效應、工具變化、統計迴歸、選擇偏差、樣本流失（實驗折損）。\n※ 真實驗設計透過「隨機分派 + 控制組 + 前後測」控制上述威脅。' },
+    { subject: '社會工作管理', front: '方案邏輯模式 4 大元素', back: '投入（Inputs：人力經費設備）\n→ 活動（Activities：課程、會談）\n→ 產出（Outputs：服務人次、場次）\n→ 成效（Outcomes：案主知能/行為/處境改變）' },
+    { subject: '社會工作管理', front: 'SWOT 分析矩陣', back: '內部條件：優勢（Strengths）、劣勢（Weaknesses）\n外部環境：機會（Opportunities）、威脅（Threats）\n常用於非營利組織策略規劃與方案評估。' },
+    { subject: '社會政策與社會立法', front: 'Esping-Andersen 福利體制三分法', back: '1. 自由主義體制（美、加、澳）：低去商品化、資產調查、市場為主\n2. 保守組合主義（德、法）：依職業地位分層、重視家庭\n3. 社會民主體制（北歐）：高去商品化、普及式福利、國家主導' },
+    { subject: '社會政策與社會立法', front: '社會救助法：低收入戶 vs. 中低收入戶', back: '• 低收入戶：家庭總收入平均每人每月在「最低生活費」以下，且動產及不動產不超過公告限額。\n• 中低收入戶：平均每人每月在最低生活費 1.5 倍以下，且動產/不動產不超過公告限額。\n※ 最低生活費＝最近一年每人可支配所得中位數 60%。' },
+    { subject: '社會政策與社會立法', front: '兒少權法 & 家暴法 關鍵時限速記', back: '• 責任通報：知悉後至遲 24 小時內\n• 緊急安置兒少：不得超過 72 小時（必要時聲請法院繼續安置，每次最長 3 個月）\n• 緊急保護令：法院受理後 4 小時內核發\n• 通常保護令：有效期間最長 2 年，可聲請延長' },
+    { subject: '社會政策與社會立法', front: '社會工作師法：執業登記與繼續教育', back: '• 執業執照每 6 年更新一次\n• 應完成規定之繼續教育積分（含專業課程、品質、倫理、相關法規）\n• 保密義務：因業務知悉他人秘密，無故不得洩漏。' }
+  ];
+
+  const SW_SUBJECTS_DEFAULT = [
+    { name: '社會工作', score: 66, progress: 55 },
+    { name: '人類行為與社會環境', score: 64, progress: 50 },
+    { name: '社會工作直接服務', score: 68, progress: 60 },
+    { name: '社會工作研究方法', score: 58, progress: 40 },
+    { name: '社會工作管理', score: 62, progress: 45 },
+    { name: '社會政策與社會立法', score: 65, progress: 50 }
+  ];
+
+  // Tab switching
+  document.getElementById('swTabGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    document.querySelectorAll('#swTabGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.swtab;
+    document.querySelectorAll('.sw-pane').forEach((pane) => {
+      const match = pane.id === `swPane-${target}`;
+      pane.hidden = !match;
+      pane.classList.toggle('active', match);
+    });
+  });
+
+  // Countdown Timer (persisted)
+  const swExamDateInput = document.getElementById('swExamDate');
+  const swDaysLeftEl = document.getElementById('swDaysLeft');
+  const savedDate = localStorage.getItem('sw_exam_date') || '2027-02-06';
+  swExamDateInput.value = savedDate;
+
+  function updateCountdown() {
+    const target = new Date(`${swExamDateInput.value}T00:00:00`);
+    const now = new Date();
+    const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    swDaysLeftEl.textContent = isNaN(diff) ? '-- 天' : (diff >= 0 ? `倒數 ${diff} 天` : `已過 ${Math.abs(diff)} 天`);
+    localStorage.setItem('sw_exam_date', swExamDateInput.value);
+  }
+  swExamDateInput.addEventListener('change', updateCountdown);
+  updateCountdown();
+
+  // Quiz Engine
+  let swFilter = 'all';
+  let swWrongOnly = false;
+  let swIndex = 0;
+  let swWrongSet = new Set(JSON.parse(localStorage.getItem('sw_wrong_ids') || '[]'));
+  let swStats = JSON.parse(localStorage.getItem('sw_quiz_stats') || '{"answered":0,"correct":0,"streak":0}');
+
+  const swQSubject = document.getElementById('swQSubject');
+  const swQText = document.getElementById('swQText');
+  const swOptionsEl = document.getElementById('swOptions');
+  const swExplainEl = document.getElementById('swExplain');
+  const swQProgress = document.getElementById('swQProgress');
+  const swAccuracy = document.getElementById('swAccuracy');
+  const swStreak = document.getElementById('swStreak');
+  const swWrongCount = document.getElementById('swWrongCount');
+  const swWrongOnlyBtn = document.getElementById('swWrongOnlyBtn');
+
+  function getFilteredQuestions() {
+    return SW_QUESTIONS.filter((item) => {
+      if (swFilter !== 'all' && item.subject !== swFilter) return false;
+      if (swWrongOnly && !swWrongSet.has(item.id)) return false;
+      return true;
+    });
+  }
+
+  function saveQuizState() {
+    localStorage.setItem('sw_wrong_ids', JSON.stringify([...swWrongSet]));
+    localStorage.setItem('sw_quiz_stats', JSON.stringify(swStats));
+  }
+
+  function renderQuiz() {
+    const pool = getFilteredQuestions();
+    swWrongCount.textContent = String(swWrongSet.size);
+    const acc = swStats.answered > 0 ? Math.round((swStats.correct / swStats.answered) * 100) : 0;
+    swAccuracy.textContent = `${acc}%`;
+    swStreak.textContent = String(swStats.streak);
+
+    if (pool.length === 0) {
+      swQSubject.textContent = swWrongOnly ? '錯題本已清空 🎉' : '無符合題目';
+      swQText.textContent = swWrongOnly ? '太棒了！目前沒有待複習的錯題，可切回全部題庫繼續練習。' : '請選擇其他科目。';
+      swOptionsEl.innerHTML = '';
+      swExplainEl.hidden = true;
+      swQProgress.textContent = '0/0';
+      return;
+    }
+
+    if (swIndex >= pool.length) swIndex = 0;
+    if (swIndex < 0) swIndex = pool.length - 1;
+    const q = pool[swIndex];
+    swQProgress.textContent = `${swIndex + 1}/${pool.length}`;
+    swQSubject.textContent = q.subject;
+    swQText.textContent = q.q;
+    swExplainEl.hidden = true;
+    swOptionsEl.innerHTML = '';
+
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sw-opt-btn';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        const allBtns = swOptionsEl.querySelectorAll('.sw-opt-btn');
+        allBtns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add('correct');
+        });
+        swStats.answered++;
+        if (idx === q.answer) {
+          swStats.correct++;
+          swStats.streak++;
+          swWrongSet.delete(q.id);
+          swExplainEl.innerHTML = `<strong>✅ 答對了！</strong> ${q.explain}`;
+        } else {
+          btn.classList.add('wrong');
+          swStats.streak = 0;
+          swWrongSet.add(q.id);
+          swExplainEl.innerHTML = `<strong>❌ 已收錄至錯題本。</strong> 正確答案：${q.options[q.answer]}<br/>${q.explain}`;
+        }
+        swExplainEl.hidden = false;
+        saveQuizState();
+        swWrongCount.textContent = String(swWrongSet.size);
+        swAccuracy.textContent = `${Math.round((swStats.correct / swStats.answered) * 100)}%`;
+        swStreak.textContent = String(swStats.streak);
+      });
+      swOptionsEl.appendChild(btn);
+    });
+  }
+
+  document.getElementById('swSubjectFilter').addEventListener('change', (e) => {
+    swFilter = e.target.value;
+    swIndex = 0;
+    renderQuiz();
+  });
+
+  swWrongOnlyBtn.addEventListener('click', () => {
+    swWrongOnly = !swWrongOnly;
+    swWrongOnlyBtn.classList.toggle('btn-primary', swWrongOnly);
+    swWrongOnlyBtn.classList.toggle('btn-glass', !swWrongOnly);
+    swIndex = 0;
+    renderQuiz();
+  });
+
+  document.getElementById('swResetQuizBtn').addEventListener('click', () => {
+    swWrongSet.clear();
+    swStats = { answered: 0, correct: 0, streak: 0 };
+    swWrongOnly = false;
+    swWrongOnlyBtn.classList.remove('btn-primary');
+    swWrongOnlyBtn.classList.add('btn-glass');
+    saveQuizState();
+    swIndex = 0;
+    renderQuiz();
+  });
+
+  document.getElementById('swPrevQBtn').addEventListener('click', () => { swIndex--; renderQuiz(); });
+  document.getElementById('swNextQBtn').addEventListener('click', () => { swIndex++; renderQuiz(); });
+  renderQuiz();
+
+  // 3D Flashcards Engine
+  let fcDeck = SW_FLASHCARDS.map((c, i) => ({ ...c, id: i }));
+  let fcIdx = 0;
+  let fcMastered = new Set(JSON.parse(localStorage.getItem('sw_fc_mastered') || '[]'));
+
+  const flashcardStage = document.getElementById('flashcardStage');
+  const fcSubjectEl = document.getElementById('fcSubject');
+  const fcFrontEl = document.getElementById('fcFront');
+  const fcBackEl = document.getElementById('fcBack');
+  const swCardIdxEl = document.getElementById('swCardIdx');
+  const swMasteredCountEl = document.getElementById('swMasteredCount');
+
+  function renderFlashcard() {
+    if (fcIdx >= fcDeck.length) fcIdx = 0;
+    if (fcIdx < 0) fcIdx = fcDeck.length - 1;
+    const card = fcDeck[fcIdx];
+    flashcardStage.classList.remove('flipped');
+    fcSubjectEl.textContent = `${card.subject}${fcMastered.has(card.id) ? ' · ✓ 已熟記' : ''}`;
+    fcFrontEl.textContent = card.front;
+    fcBackEl.textContent = card.back;
+    swCardIdxEl.textContent = `${fcIdx + 1}/${fcDeck.length}`;
+    swMasteredCountEl.textContent = `${fcMastered.size}/${fcDeck.length}`;
+  }
+
+  flashcardStage.addEventListener('click', () => flashcardStage.classList.toggle('flipped'));
+  flashcardStage.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      flashcardStage.classList.toggle('flipped');
+    }
+  });
+
+  document.getElementById('fcPrevBtn').addEventListener('click', () => { fcIdx--; renderFlashcard(); });
+  document.getElementById('fcNextBtn').addEventListener('click', () => { fcIdx++; renderFlashcard(); });
+  document.getElementById('fcMasterBtn').addEventListener('click', () => {
+    fcMastered.add(fcDeck[fcIdx].id);
+    localStorage.setItem('sw_fc_mastered', JSON.stringify([...fcMastered]));
+    fcIdx++;
+    renderFlashcard();
+  });
+  document.getElementById('fcReviewBtn').addEventListener('click', () => {
+    fcMastered.delete(fcDeck[fcIdx].id);
+    localStorage.setItem('sw_fc_mastered', JSON.stringify([...fcMastered]));
+    fcIdx++;
+    renderFlashcard();
+  });
+  document.getElementById('swShuffleCardsBtn').addEventListener('click', () => {
+    for (let i = fcDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+    }
+    fcIdx = 0;
+    renderFlashcard();
+  });
+  document.getElementById('swResetCardsBtn').addEventListener('click', () => {
+    fcMastered.clear();
+    localStorage.setItem('sw_fc_mastered', '[]');
+    renderFlashcard();
+  });
+  renderFlashcard();
+
+  // 6-Subject Score Simulator & Study Progress
+  const swSubjectsGrid = document.getElementById('swSubjectsGrid');
+  const swAvgScoreEl = document.getElementById('swAvgScore');
+  const swPassBadgeEl = document.getElementById('swPassBadge');
+  const swStudyPctEl = document.getElementById('swStudyPct');
+
+  let swSubjects = JSON.parse(localStorage.getItem('sw_subjects_state') || 'null') || SW_SUBJECTS_DEFAULT;
+
+  function updateSubjectSummary() {
+    const avg = swSubjects.reduce((s, x) => s + x.score, 0) / swSubjects.length;
+    const hasZero = swSubjects.some((x) => x.score === 0);
+    const studyAvg = Math.round(swSubjects.reduce((s, x) => s + x.progress, 0) / swSubjects.length);
+    swAvgScoreEl.textContent = `${avg.toFixed(1)} 分`;
+    swStudyPctEl.textContent = `${studyAvg}%`;
+    if (hasZero) {
+      swPassBadgeEl.textContent = '❌ 有科目 0 分（不及格）';
+    } else if (avg >= 60) {
+      swPassBadgeEl.textContent = avg >= 70 ? '🏆 穩健上榜區' : '✅ 達 60 分及格線';
+    } else {
+      swPassBadgeEl.textContent = `⚠️ 距及格差 ${(60 - avg).toFixed(1)} 分`;
+    }
+    localStorage.setItem('sw_subjects_state', JSON.stringify(swSubjects));
+  }
+
+  function renderSubjectsGrid() {
+    swSubjectsGrid.innerHTML = '';
+    swSubjects.forEach((subj, idx) => {
+      const card = document.createElement('div');
+      card.className = 'sw-subj-card';
+      card.innerHTML = `
+        <div class="sw-subj-head">
+          <span>${subj.name}</span>
+          <span class="sw-subj-score" id="swScoreTxt-${idx}">${subj.score} 分</span>
+        </div>
+        <div class="sw-subj-row">
+          <span>預估分數</span>
+          <input type="range" min="0" max="100" value="${subj.score}" data-kind="score" data-idx="${idx}" />
+        </div>
+        <div class="sw-subj-row">
+          <span>複習進度 <strong id="swProgTxt-${idx}">${subj.progress}%</strong></span>
+          <input type="range" min="0" max="100" value="${subj.progress}" data-kind="progress" data-idx="${idx}" />
+        </div>
+      `;
+      swSubjectsGrid.appendChild(card);
+    });
+    updateSubjectSummary();
+  }
+
+  swSubjectsGrid.addEventListener('input', (e) => {
+    const input = e.target;
+    if (input.tagName !== 'INPUT') return;
+    const idx = Number(input.dataset.idx);
+    const val = Number(input.value);
+    if (input.dataset.kind === 'score') {
+      swSubjects[idx].score = val;
+      document.getElementById(`swScoreTxt-${idx}`).textContent = `${val} 分`;
+    } else {
+      swSubjects[idx].progress = val;
+      document.getElementById(`swProgTxt-${idx}`).textContent = `${val}%`;
+    }
+    updateSubjectSummary();
+  });
+  renderSubjectsGrid();
+
+  // Pomodoro Focus Timer
+  const pomoClockEl = document.getElementById('pomoClock');
+  const pomoStartBtn = document.getElementById('pomoStartBtn');
+  const pomoResetBtn = document.getElementById('pomoResetBtn');
+  const pomoDoneCountEl = document.getElementById('pomoDoneCount');
+  const pomoCheerLineEl = document.getElementById('pomoCheerLine');
+
+  const CHEER_LINES = [
+    '亮均加油，每一次專注都離社工師執照更近一步！',
+    '這顆番茄鐘完成了！站起來喝口水，繼續保持節奏！',
+    '理論與法條正在內化成你的實力，穩穩考上社工師！',
+    '專注力滿分！今天的努力就是榜單上的名字！'
+  ];
+
+  let pomoMinutes = 25;
+  let pomoSecondsLeft = 25 * 60;
+  let pomoInterval = null;
+  let pomoDone = Number(localStorage.getItem('sw_pomo_done') || '0');
+  pomoDoneCountEl.textContent = String(pomoDone);
+
+  function formatClock(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function playChime() {
+    try {
+      ensureAudio();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const t = audioCtx.currentTime + i * 0.16;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.2, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.55);
+        osc.connect(gain);
+        gain.connect(analyser);
+        osc.start(t);
+        osc.stop(t + 0.6);
+      });
+    } catch (_) { /* ignore */ }
+  }
+
+  document.getElementById('pomoModeGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    document.querySelectorAll('#pomoModeGroup .seg-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    clearInterval(pomoInterval);
+    pomoInterval = null;
+    pomoMinutes = Number(btn.dataset.min);
+    pomoSecondsLeft = pomoMinutes * 60;
+    pomoClockEl.textContent = formatClock(pomoSecondsLeft);
+    pomoStartBtn.textContent = '▶ 開始專注';
+  });
+
+  pomoStartBtn.addEventListener('click', () => {
+    if (pomoInterval) {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoStartBtn.textContent = '▶ 繼續';
+      return;
+    }
+    pomoStartBtn.textContent = '⏸ 暫停';
+    pomoInterval = setInterval(() => {
+      pomoSecondsLeft--;
+      pomoClockEl.textContent = formatClock(Math.max(0, pomoSecondsLeft));
+      if (pomoSecondsLeft <= 0) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoStartBtn.textContent = '▶ 再來一輪';
+        playChime();
+        if (pomoMinutes >= 25) {
+          pomoDone++;
+          localStorage.setItem('sw_pomo_done', String(pomoDone));
+          pomoDoneCountEl.textContent = String(pomoDone);
+        }
+        pomoCheerLineEl.textContent = CHEER_LINES[pomoDone % CHEER_LINES.length];
+        pomoSecondsLeft = pomoMinutes * 60;
+      }
+    }, 1000);
+  });
+
+  pomoResetBtn.addEventListener('click', () => {
+    clearInterval(pomoInterval);
+    pomoInterval = null;
+    pomoSecondsLeft = pomoMinutes * 60;
+    pomoClockEl.textContent = formatClock(pomoSecondsLeft);
+    pomoStartBtn.textContent = '▶ 開始專注';
+  });
 })();

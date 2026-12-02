@@ -30,11 +30,11 @@
         <span class="brand-tag">ATELIER</span>
       </a>
       <nav class="nav-links" aria-label="主導覽">
+        <a href="#sw-exam">社工師專區</a>
         <a href="#capabilities">核心能力</a>
         <a href="#pathfinder">演算法沙盒</a>
         <a href="#synth">聲波合成器</a>
         <a href="#tuner">設計調校器</a>
-        <a href="#code">原始碼架構</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切換深淺主題" title="切換深淺主題">
@@ -72,8 +72,8 @@
           <select id="cameraSelect" class="cam-select" aria-label="選擇攝影機裝置" hidden>
             <option value="">自動選擇攝影機</option>
           </select>
+          <a href="#sw-exam" class="btn btn-glass">📚 社工師國考專區</a>
           <a href="#pathfinder" class="btn btn-glass">演算法沙盒</a>
-          <a href="#synth" class="btn btn-glass">聲波合成器</a>
         </div>
 
         <!-- Hidden video + optional mirrored PIP for webcam hand tracking -->
@@ -107,6 +107,141 @@
             <span>FINGERS <strong id="fingerCounter">0</strong></span>
             <span>FPS <strong id="fpsCounter">60</strong></span>
             <span>NODES <strong id="nodeCounter">140</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Module: Social Worker License Exam Studio -->
+    <section class="section container" id="sw-exam">
+      <div class="section-header reveal">
+        <span class="eyebrow">SPECIAL / SOCIAL WORKER EXAM STUDIO</span>
+        <h2>📚 社工師國考衝刺工作台</h2>
+        <p>專為社工師高考設計的互動讀書工具：涵蓋六大考科高頻刷題與錯題本、3D 理論法規閃卡、六科及格分數模擬器，以及內建提示音的番茄鐘。所有進度自動儲存於本機瀏覽器。</p>
+      </div>
+
+      <div class="lab-panel sw-studio reveal">
+        <div class="sw-header-bar">
+          <div class="segmented" id="swTabGroup" role="tablist">
+            <button type="button" class="seg-btn active" data-swtab="quiz">📝 高頻刷題</button>
+            <button type="button" class="seg-btn" data-swtab="cards">🗂️ 3D 記憶閃卡</button>
+            <button type="button" class="seg-btn" data-swtab="planner">📊 六科進度與配分</button>
+            <button type="button" class="seg-btn" data-swtab="pomo">⏱️ 專注番茄鐘</button>
+          </div>
+          <div class="sw-countdown-pill">
+            <span>距考試目標</span>
+            <input type="date" id="swExamDate" aria-label="設定考試日期" />
+            <strong id="swDaysLeft">-- 天</strong>
+          </div>
+        </div>
+
+        <!-- Panel 1: Quiz -->
+        <div class="sw-pane active" id="swPane-quiz">
+          <div class="sw-quiz-bar">
+            <div class="sw-filter-row">
+              <select id="swSubjectFilter" class="cam-select" aria-label="篩選科目">
+                <option value="all">全部六大考科</option>
+                <option value="社會工作">社會工作</option>
+                <option value="人類行為與社會環境">人類行為與社會環境</option>
+                <option value="社會工作直接服務">社會工作直接服務</option>
+                <option value="社會工作研究方法">社會工作研究方法</option>
+                <option value="社會工作管理">社會工作管理</option>
+                <option value="社會政策與社會立法">社會政策與社會立法</option>
+              </select>
+              <button type="button" class="btn btn-xs btn-glass" id="swWrongOnlyBtn">只刷錯題 (<span id="swWrongCount">0</span>)</button>
+              <button type="button" class="btn btn-xs btn-glass" id="swResetQuizBtn">重置紀錄</button>
+            </div>
+            <div class="toolbar-stats">
+              <span>題號 <strong id="swQProgress">1/15</strong></span>
+              <span>答對率 <strong id="swAccuracy">0%</strong></span>
+              <span>連勝 <strong id="swStreak">0</strong></span>
+            </div>
+          </div>
+
+          <div class="sw-question-card" id="swQuestionCard">
+            <span class="sw-subject-badge" id="swQSubject">社會工作</span>
+            <h3 class="sw-q-text" id="swQText">載入題目中…</h3>
+            <div class="sw-options" id="swOptions"></div>
+            <div class="sw-explain" id="swExplain" hidden></div>
+            <div class="sw-q-actions">
+              <button type="button" class="btn btn-sm btn-glass" id="swPrevQBtn">← 上一題</button>
+              <button type="button" class="btn btn-sm btn-primary" id="swNextQBtn">下一題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: 3D Flashcards -->
+        <div class="sw-pane" id="swPane-cards" hidden>
+          <div class="sw-quiz-bar">
+            <div class="toolbar-stats">
+              <span>卡片 <strong id="swCardIdx">1/16</strong></span>
+              <span>已熟記 <strong id="swMasteredCount">0/16</strong></span>
+            </div>
+            <div class="sw-filter-row">
+              <button type="button" class="btn btn-xs btn-glass" id="swShuffleCardsBtn">🔀 隨機洗牌</button>
+              <button type="button" class="btn btn-xs btn-glass" id="swResetCardsBtn">重設熟記</button>
+            </div>
+          </div>
+
+          <div class="flashcard-stage" id="flashcardStage" tabindex="0" role="button" aria-label="點擊翻轉記憶閃卡">
+            <div class="flashcard-inner" id="flashcardInner">
+              <div class="flashcard-face flashcard-front">
+                <span class="sw-subject-badge" id="fcSubject">理論</span>
+                <div class="fc-title" id="fcFront">點擊卡片翻面</div>
+                <span class="fc-hint">點擊或按空白鍵翻面看重點</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="sw-subject-badge">核心記憶點</span>
+                <div class="fc-answer" id="fcBack"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-card-actions">
+            <button type="button" class="btn btn-sm btn-glass" id="fcPrevBtn">← 上一張</button>
+            <button type="button" class="btn btn-sm btn-glass" id="fcReviewBtn">🔄 再複習</button>
+            <button type="button" class="btn btn-sm btn-primary" id="fcMasterBtn">✓ 已熟記</button>
+            <button type="button" class="btn btn-sm btn-glass" id="fcNextBtn">下一張 →</button>
+          </div>
+        </div>
+
+        <!-- Panel 3: 6-Subject Score Simulator & Progress -->
+        <div class="sw-pane" id="swPane-planner" hidden>
+          <div class="sw-sim-summary">
+            <div class="metric-pill">
+              <span class="m-lbl">模擬六科總平均（60 分及格）</span>
+              <span class="m-val" id="swAvgScore">64.2 分</span>
+            </div>
+            <div class="metric-pill">
+              <span class="m-lbl">預估上榜狀態</span>
+              <span class="m-val" id="swPassBadge">✅ 達及格線</span>
+            </div>
+            <div class="metric-pill">
+              <span class="m-lbl">整體複習完成度</span>
+              <span class="m-val" id="swStudyPct">50%</span>
+            </div>
+          </div>
+          <div class="sw-subjects-grid" id="swSubjectsGrid"></div>
+          <p class="sw-note">※ 台灣社工師高考共 6 科專業科目（每科申論 50%＋測驗 50%），總成績滿 60 分及格，惟有一科為 0 分者不予及格。可調整各科預估分數與讀書進度，自動存檔。</p>
+        </div>
+
+        <!-- Panel 4: Pomodoro Focus Timer -->
+        <div class="sw-pane" id="swPane-pomo" hidden>
+          <div class="pomo-wrap">
+            <div class="segmented" id="pomoModeGroup">
+              <button type="button" class="seg-btn active" data-min="25">25 分專注</button>
+              <button type="button" class="seg-btn" data-min="50">50 分衝刺</button>
+              <button type="button" class="seg-btn" data-min="5">5 分休息</button>
+            </div>
+            <div class="pomo-clock" id="pomoClock">25:00</div>
+            <div class="pomo-actions">
+              <button type="button" class="btn btn-primary" id="pomoStartBtn">▶ 開始專注</button>
+              <button type="button" class="btn btn-glass" id="pomoResetBtn">↺ 重設</button>
+            </div>
+            <div class="pomo-meta">
+              <span>今日已完成番茄鐘：<strong id="pomoDoneCount">0</strong> 顆 🍅</span>
+              <span id="pomoCheerLine">亮均加油，每一次專注都離社工師執照更近一步！</span>
+            </div>
           </div>
         </div>
       </div>
