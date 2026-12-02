@@ -89,38 +89,88 @@ body {
   position: relative;
   z-index: 60;
   width: 100%;
-  padding: 0.72rem 1rem;
+  padding: 1.45rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 1.1rem;
   text-align: center;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, var(--bg)), color-mix(in srgb, var(--accent-2) 28%, var(--bg)), color-mix(in srgb, var(--accent) 22%, var(--bg)));
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-  box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 120% at 50% 50%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.94), rgba(30, 27, 75, 0.92), rgba(15, 23, 42, 0.94));
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow:
+    0 8px 40px color-mix(in srgb, var(--accent) 32%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.cheer-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.16) 48%,
+    rgba(56, 189, 248, 0.24) 52%,
+    transparent 78%
+  );
+  transform: translateX(-120%);
+  animation: cheerSheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cheerSheen {
+  0%, 15% { transform: translateX(-120%); }
+  65%, 100% { transform: translateX(120%); }
 }
 
 .cheer-text {
+  position: relative;
   font-family: var(--font-sans);
-  font-size: clamp(1rem, 2.2vw, 1.32rem);
+  font-size: clamp(1.75rem, 4.5vw, 3.4rem);
   font-weight: 900;
-  letter-spacing: 0.08em;
-  background: linear-gradient(90deg, #fff, var(--accent), var(--accent-amber), #fff);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  background: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #f472b6 22%,
+    #fde047 45%,
+    #34d399 68%,
+    #818cf8 88%,
+    #38bdf8 100%
+  );
+  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 32px rgba(244, 114, 182, 0.38));
+  animation: cheerFlow 5s linear infinite;
 }
 
-html[data-theme="light"] .cheer-text {
-  background: linear-gradient(90deg, #0f172a, #0284c7, #6366f1);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@keyframes cheerFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 240% 50%; }
+}
+
+html[data-theme="light"] .cheer-banner {
+  background:
+    radial-gradient(ellipse 65% 120% at 50% 50%, rgba(56, 189, 248, 0.22), transparent 72%),
+    linear-gradient(90deg, #0f172a, #1e1b4b, #0f172a);
 }
 
 .cheer-sparkle {
-  color: var(--accent-amber);
-  font-size: 1rem;
+  color: #fde047;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  text-shadow: 0 0 16px rgba(253, 224, 71, 0.85), 0 0 30px rgba(56, 189, 248, 0.65);
+  animation: cheerSparkle 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes cheerSparkle {
+  0% { transform: scale(0.9) rotate(-12deg); opacity: 0.75; }
+  100% { transform: scale(1.22) rotate(16deg); opacity: 1; }
 }
 
 /* Navbar */
