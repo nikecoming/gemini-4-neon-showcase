@@ -52,6 +52,8 @@
 
   // Webcam + MediaPipe 5-Finger Hand Tracking state
   const cameraToggleBtn = document.getElementById('cameraToggleBtn');
+  const cameraSelect = document.getElementById('cameraSelect');
+  const pipCameraSelect = document.getElementById('pipCameraSelect');
   const camPip = document.getElementById('camPip');
   const webcamVideo = document.getElementById('webcamVideo');
   const handStatus = document.getElementById('handStatus');
@@ -72,9 +74,44 @@
   let camStream = null;
   let handsDetector = null;
   let camRunning = false;
+  let selectedDeviceId = '';
   let trackedHands = [];
   let activeFingers = [];
   let lastPinchAt = 0;
+
+  async function refreshCameraList(activeDeviceId = '') {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const videoInputs = devices.filter((d) => d.kind === 'videoinput');
+    const populate = (sel) => {
+      sel.innerHTML = '';
+      videoInputs.forEach((d, idx) => {
+        const opt = document.createElement('option');
+        opt.value = d.deviceId;
+        opt.textContent = d.label || `攝影機 ${idx + 1}`;
+        if (activeDeviceId && d.deviceId === activeDeviceId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    };
+    populate(cameraSelect);
+    populate(pipCameraSelect);
+    if (videoInputs.length > 0) {
+      cameraSelect.hidden = false;
+    }
+    return videoInputs;
+  }
+
+  function handleCameraSwitch(newDeviceId) {
+    selectedDeviceId = newDeviceId;
+    cameraSelect.value = newDeviceId;
+    pipCameraSelect.value = newDeviceId;
+    if (camRunning) {
+      startCameraTracking(newDeviceId);
+    }
+  }
+
+  cameraSelect.addEventListener('change', (e) => handleCameraSwitch(e.target.value));
+  pipCameraSelect.addEventListener('change', (e) => handleCameraSwitch(e.target.value));
 
   document.getElementById('handForceGroup').addEventListener('click', (e) => {
     const btn = e.target.closest('.seg-btn');
@@ -98,7 +135,7 @@
     cameraToggleBtn.textContent = '📷 啟動鏡頭五指互動';
   }
 
-  async function startCameraTracking() {
+  async function startCameraTracking(requestedDeviceId = selectedDeviceId) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       handStatus.textContent = '此瀏覽器不支援攝影機存取';
       camPip.hidden = false;
@@ -108,12 +145,35 @@
       alert('手部追蹤模型尚未載入完成，請稍候再試。');
       return;
     }
+    if (camStream) {
+      camStream.getTracks().forEach((t) => t.stop());
+      camStream = null;
+    }
     cameraToggleBtn.textContent = '⏳ 啟動鏡頭中…';
     try {
+      const videoConstraints = requestedDeviceId
+        ? { deviceId: { exact: requestedDeviceId }, width: { ideal: 640 }, height: { ideal: 480 } }
+        : { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' };
+
       camStream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
+        video: videoConstraints,
         audio: false
       });
+
+      const activeTrack = camStream.getVideoTracks()[0];
+      const activeSettings = activeTrack && activeTrack.getSettings ? activeTrack.getSettings() : {};
+      selectedDeviceId = activeSettings.deviceId || requestedDeviceId || '';
+      const videoInputs = await refreshCameraList(selectedDeviceId);
+
+      // If no specific camera was requested and the default picked a virtual camera (e.g. OBS / Virtual / DroidCam),
+      // automatically switch to the first physical webcam if one exists.
+      if (!requestedDeviceId && activeTrack && /virtual|obs|snap|ndi|manycam|ivcam|droidcam/i.test(activeTrack.label)) {
+        const physical = videoInputs.find((d) => d.deviceId && !/virtual|obs|snap|ndi|manycam|ivcam|droidcam/i.test(d.label));
+        if (physical) {
+          return startCameraTracking(physical.deviceId);
+        }
+      }
+
       webcamVideo.srcObject = camStream;
       await webcamVideo.play();
       camPip.hidden = false;
@@ -143,7 +203,6 @@
                 name: FINGER_NAMES[idx]
               });
             });
-            // Pinch gesture (thumb 4 + index 8) triggers shockwave
             const thumb = lms[4];
             const index = lms[8];
             const pinchDist = Math.hypot(thumb.x - index.x, thumb.y - index.y);
@@ -161,22 +220,25 @@
         });
       }
 
+      const wasRunning = camRunning;
       camRunning = true;
       cameraToggleBtn.textContent = '⏹ 關閉鏡頭互動';
 
-      let busy = false;
-      async function pumpFrame() {
-        if (!camRunning) return;
-        if (!busy && webcamVideo.readyState >= 2) {
-          busy = true;
-          try {
-            await handsDetector.send({ image: webcamVideo });
-          } catch (_) { /* ignore transient frame error */ }
-          busy = false;
+      if (!wasRunning) {
+        let busy = false;
+        async function pumpFrame() {
+          if (!camRunning) return;
+          if (!busy && webcamVideo.readyState >= 2) {
+            busy = true;
+            try {
+              await handsDetector.send({ image: webcamVideo });
+            } catch (_) { /* ignore transient frame error */ }
+            busy = false;
+          }
+          requestAnimationFrame(pumpFrame);
         }
         requestAnimationFrame(pumpFrame);
       }
-      requestAnimationFrame(pumpFrame);
     } catch (err) {
       cameraToggleBtn.textContent = '📷 啟動鏡頭五指互動';
       camPip.hidden = false;

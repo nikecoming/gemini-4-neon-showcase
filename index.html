@@ -62,6 +62,9 @@
 
         <div class="hero-cta reveal">
           <button type="button" class="btn btn-primary" id="cameraToggleBtn">📷 啟動鏡頭五指互動</button>
+          <select id="cameraSelect" class="cam-select" aria-label="選擇攝影機裝置" hidden>
+            <option value="">自動選擇攝影機</option>
+          </select>
           <a href="#pathfinder" class="btn btn-glass">演算法沙盒</a>
           <a href="#synth" class="btn btn-glass">聲波合成器</a>
         </div>
@@ -69,7 +72,10 @@
         <!-- Hidden video + optional mirrored PIP for webcam hand tracking -->
         <div class="cam-pip" id="camPip" hidden>
           <video id="webcamVideo" autoplay playsinline muted></video>
-          <span class="cam-pip-label" id="handStatus">偵測手部中…</span>
+          <div class="cam-pip-footer">
+            <span class="cam-pip-label" id="handStatus">偵測手部中…</span>
+            <select id="pipCameraSelect" class="pip-cam-select" aria-label="切換攝影機"></select>
+          </div>
         </div>
 
         <!-- Live Canvas Controls -->
