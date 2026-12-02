@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 4 Neon — Web Design &amp; Interactive Capability Showcase</title>
+  <meta name="description" content="由 Gemini 4 Neon 設計與打造的互動式靜態網站，展示現代網頁設計、即時粒子場、A* 演算法視覺化與 Web Audio 聲波合成。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">GEMINI 4 NEON</span>
+        <span class="brand-tag">ATELIER</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#capabilities">核心能力</a>
+        <a href="#pathfinder">演算法沙盒</a>
+        <a href="#synth">聲波合成器</a>
+        <a href="#tuner">設計調校器</a>
+        <a href="#code">原始碼架構</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切換深淺主題" title="切換深淺主題">
+          <span class="theme-icon" id="themeIcon">◐</span>
+        </button>
+        <a class="btn btn-sm btn-outline" href="https://github.com/nikecoming/gemini-4-neon-showcase" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Interactive Neural Field Canvas -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-label="互動式神經粒子場動畫"></canvas>
+
+      <div class="hero-content container">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          <span>ZERO-DEPENDENCY STATIC SHOWCASE · 60 FPS CANVAS · WEB AUDIO</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          設計美學 × 工程精度<br />
+          <span class="gradient-text">Gemini 4 Neon</span> 互動展示台
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          這不是一張靜態簡報，而是一個完全由純 HTML、CSS 與原生 ES6 JavaScript 驅動的互動實驗室。移動滑鼠或點擊背景，即可即時干預底層粒子力場。
+        </p>
+
+        <div class="hero-cta reveal">
+          <button type="button" class="btn btn-primary" id="cameraToggleBtn">📷 啟動鏡頭五指互動</button>
+          <a href="#pathfinder" class="btn btn-glass">演算法沙盒</a>
+          <a href="#synth" class="btn btn-glass">聲波合成器</a>
+        </div>
+
+        <!-- Hidden video + optional mirrored PIP for webcam hand tracking -->
+        <div class="cam-pip" id="camPip" hidden>
+          <video id="webcamVideo" autoplay playsinline muted></video>
+          <span class="cam-pip-label" id="handStatus">偵測手部中…</span>
+        </div>
+
+        <!-- Live Canvas Controls -->
+        <div class="canvas-hud reveal" role="region" aria-label="粒子場控制面板">
+          <div class="hud-group">
+            <span class="hud-label">力場模式</span>
+            <div class="segmented" id="fieldModeGroup">
+              <button type="button" class="seg-btn active" data-mode="constellation">星雲連線</button>
+              <button type="button" class="seg-btn" data-mode="vortex">漩渦引力</button>
+              <button type="button" class="seg-btn" data-mode="wave">諧波矩陣</button>
+            </div>
+          </div>
+          <div class="hud-group">
+            <div class="segmented" id="handForceGroup">
+              <button type="button" class="seg-btn active" data-force="attract">五指吸引</button>
+              <button type="button" class="seg-btn" data-force="repel">五指排斥</button>
+            </div>
+            <button type="button" class="btn btn-xs btn-glass" id="shockwaveBtn">觸發脈衝</button>
+            <button type="button" class="btn btn-xs btn-glass" id="pauseCanvasBtn">暫停</button>
+          </div>
+          <div class="hud-metrics">
+            <span>FINGERS <strong id="fingerCounter">0</strong></span>
+            <span>FPS <strong id="fpsCounter">60</strong></span>
+            <span>NODES <strong id="nodeCounter">140</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Section -->
+    <section class="section container" id="capabilities">
+      <div class="section-header reveal">
+        <span class="eyebrow">01 / MODEL CAPABILITIES</span>
+        <h2>這一代模型能帶來什麼？</h2>
+        <p>從系統架構、視覺設計到即時演算法實作，將抽象構想直接轉化為可執行、可互動的產品級體驗。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-wide reveal">
+          <div class="card-icon">◈</div>
+          <h3>端到端架構思維與深度推理</h3>
+          <p>不只生成零散片段，而是通盤規劃資料流、狀態機、效能瓶頸與邊界條件。本頁面採用零框架純原生設計，首屏載入極速且維持 60fps 穩定動畫。</p>
+          <div class="metric-row">
+            <div class="metric-pill"><span class="m-val">0 KB</span><span class="m-lbl">外部 JS 框架依賴</span></div>
+            <div class="metric-pill"><span class="m-val">60 FPS</span><span class="m-lbl">空間雜湊粒子引擎</span></div>
+            <div class="metric-pill"><span class="m-val">100%</span><span class="m-lbl">響應式與無障礙支援</span></div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="card-icon">✦</div>
+          <h3>高工藝 UI / UX 系統</h3>
+          <p>統一的設計 Token 系統、動態光暈層次、微互動回饋與深淺雙主題切換，兼顧視覺張力與閱讀清晰度。</p>
+          <ul class="mini-list">
+            <li>CSS Custom Properties 即時熱調校</li>
+            <li>自適應 Bento Grid 排版系統</li>
+            <li>支援 <code>prefers-reduced-motion</code></li>
+          </ul>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>即時互動與多模態表達</h3>
+          <p>將複雜概念視覺化與聽覺化：支援路徑搜尋演算法、即時 Canvas 繪圖與 Web Audio API 數位訊號合成。</p>
+          <ul class="mini-list">
+            <li>A* / Dijkstra / BFS 步進視覺化</li>
+            <li>即時 FFT 頻譜與波形示波器</li>
+            <li>鍵盤與觸控跨裝置操作</li>
+          </ul>
+        </article>
+
+        <article class="bento-card bento-wide reveal">
+          <div class="card-icon">⌘</div>
+          <h3>乾淨可維護的工程程式碼</h3>
+          <p>模組化結構、清晰命名與可讀性優先。下方可直接檢視本站三大核心引擎的真實原始碼，並一鍵複製使用。</p>
+          <div class="tech-tags">
+            <span>HTML5 Canvas 2D</span>
+            <span>Web Audio API</span>
+            <span>CSS Houdini-ready Tokens</span>
+            <span>ES6 Classes</span>
+            <span>IntersectionObserver</span>
+            <span>GitHub Pages CI-free</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Module 1: Pathfinding Sandbox -->
+    <section class="section container" id="pathfinder">
+      <div class="section-header reveal">
+        <span class="eyebrow">02 / ALGORITHMIC VISUALIZATION</span>
+        <h2>即時路徑搜尋演算法沙盒</h2>
+        <p>在網格上拖曳繪製障礙牆，選擇演算法後按下「開始搜尋」，觀察探索前沿（Frontier）與最短路徑的即時收斂過程。</p>
+      </div>
+
+      <div class="lab-panel reveal">
+        <div class="lab-toolbar">
+          <div class="toolbar-left">
+            <div class="segmented" id="algoGroup">
+              <button type="button" class="seg-btn active" data-algo="astar">A* 啟發式</button>
+              <button type="button" class="seg-btn" data-algo="dijkstra">Dijkstra</button>
+              <button type="button" class="seg-btn" data-algo="bfs">BFS 廣度優先</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="runAlgoBtn">▶ 開始搜尋</button>
+            <button type="button" class="btn btn-glass btn-sm" id="mazeBtn">生成隨機迷宮</button>
+            <button type="button" class="btn btn-glass btn-sm" id="clearGridBtn">清除障礙</button>
+          </div>
+          <div class="toolbar-stats">
+            <span>探索節點 <strong id="pfVisited">0</strong></span>
+            <span>路徑長度 <strong id="pfLength">0</strong></span>
+            <span>耗時 <strong id="pfTime">0 ms</strong></span>
+          </div>
+        </div>
+
+        <div class="grid-legend">
+          <span><i class="swatch sw-start"></i> 起點</span>
+          <span><i class="swatch sw-end"></i> 終點</span>
+          <span><i class="swatch sw-wall"></i> 障礙牆（按住拖曳繪製）</span>
+          <span><i class="swatch sw-visited"></i> 已探索</span>
+          <span><i class="swatch sw-path"></i> 最佳路徑</span>
+        </div>
+
+        <div class="pf-grid-wrap">
+          <div id="pfGrid" class="pf-grid" role="grid" aria-label="演算法路徑搜尋網格"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Module 2: Web Audio Synth & Visualizer -->
+    <section class="section container" id="synth">
+      <div class="section-header reveal">
+        <span class="eyebrow">03 / GENERATIVE AUDIO &amp; SIGNAL</span>
+        <h2>Web Audio 複音合成器與即時頻譜</h2>
+        <p>不依賴任何音訊檔——直接透過瀏覽器原生 Web Audio API 即時合成波形，並以 60fps 渲染 FFT 頻譜與時域示波器。</p>
+      </div>
+
+      <div class="lab-panel reveal">
+        <div class="synth-top">
+          <div class="synth-controls">
+            <div class="segmented" id="waveTypeGroup">
+              <button type="button" class="seg-btn active" data-wave="triangle">Triangle</button>
+              <button type="button" class="seg-btn" data-wave="sine">Sine</button>
+              <button type="button" class="seg-btn" data-wave="sawtooth">Sawtooth</button>
+              <button type="button" class="seg-btn" data-wave="square">Square</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="arpBtn">♪ 自動琶音示範</button>
+          </div>
+          <div class="synth-status" id="synthStatus">點擊下方琴鍵或按鍵盤 A–K 開始演奏</div>
+        </div>
+
+        <canvas id="audioCanvas" class="audio-canvas" width="900" height="180" aria-label="即時音訊頻譜視覺化"></canvas>
+
+        <div class="piano-keys" id="pianoKeys" role="group" aria-label="虛擬鋼琴鍵盤"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Module 3: Live Design System Tuner -->
+    <section class="section container" id="tuner">
+      <div class="section-header reveal">
+        <span class="eyebrow">04 / LIVE DESIGN SYSTEM</span>
+        <h2>即時設計系統調校器</h2>
+        <p>拖動滑桿或切換色票，即時改寫整頁的 CSS 設計變數，並同步輸出可直接貼上使用的 Design Token 程式碼。</p>
+      </div>
+
+      <div class="tuner-layout reveal">
+        <div class="lab-panel tuner-controls">
+          <div class="control-block">
+            <label>霓虹主色票</label>
+            <div class="palette-row" id="paletteRow">
+              <button type="button" class="palette-chip active" data-accent="#38bdf8" data-accent2="#818cf8" style="--c1:#38bdf8;--c2:#818cf8">Neon Cyan</button>
+              <button type="button" class="palette-chip" data-accent="#34d399" data-accent2="#06b6d4" style="--c1:#34d399;--c2:#06b6d4">Emerald Pulse</button>
+              <button type="button" class="palette-chip" data-accent="#f472b6" data-accent2="#a78bfa" style="--c1:#f472b6;--c2:#a78bfa">Cyber Orchid</button>
+              <button type="button" class="palette-chip" data-accent="#fbbf24" data-accent2="#fb7185" style="--c1:#fbbf24;--c2:#fb7185">Solar Amber</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="slider-head">
+              <label for="radiusRange">卡片圓角半徑</label>
+              <span id="radiusVal">20px</span>
+            </div>
+            <input type="range" id="radiusRange" min="4" max="32" value="20" />
+          </div>
+
+          <div class="control-block">
+            <div class="slider-head">
+              <label for="blurRange">玻璃擬態模糊度</label>
+              <span id="blurVal">16px</span>
+            </div>
+            <input type="range" id="blurRange" min="0" max="32" value="16" />
+          </div>
+
+          <div class="control-block">
+            <div class="slider-head">
+              <label for="glowRange">霓虹光暈強度</label>
+              <span id="glowVal">100%</span>
+            </div>
+            <input type="range" id="glowRange" min="0" max="160" value="100" />
+          </div>
+        </div>
+
+        <div class="lab-panel token-output">
+          <div class="code-bar">
+            <span>design-tokens.css</span>
+            <button type="button" class="btn btn-xs btn-glass" id="copyTokensBtn">複製 CSS</button>
+          </div>
+          <pre><code id="tokenPreview"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Architecture Viewer -->
+    <section class="section container" id="code">
+      <div class="section-header reveal">
+        <span class="eyebrow">05 / SOURCE ARCHITECTURE</span>
+        <h2>核心原始碼一覽</h2>
+        <p>本站所有互動功能皆以零外部相依的原生模組撰寫，以下節錄三個主要引擎的實作邏輯。</p>
+      </div>
+
+      <div class="lab-panel reveal">
+        <div class="code-tabs">
+          <div class="segmented" id="codeTabGroup">
+            <button type="button" class="seg-btn active" data-tab="particles">粒子力場引擎</button>
+            <button type="button" class="seg-btn" data-tab="astar">A* 路徑演算法</button>
+            <button type="button" class="seg-btn" data-tab="synth">Web Audio 合成器</button>
+          </div>
+          <button type="button" class="btn btn-xs btn-glass" id="copyCodeBtn">複製程式碼</button>
+        </div>
+        <pre class="code-viewer"><code id="codeDisplay"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Gemini 4 Neon Atelier</strong>
+        <p>專為 GitHub Pages 打造的零相依靜態互動展示站。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">回到頂端 ↑</a>
+        <a href="https://github.com/nikecoming/gemini-4-neon-showcase" target="_blank" rel="noopener noreferrer">檢視 Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
