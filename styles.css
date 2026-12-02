@@ -84,6 +84,45 @@ body {
   margin: 0 auto;
 }
 
+/* Top Cheer Banner */
+.cheer-banner {
+  position: relative;
+  z-index: 60;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  text-align: center;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, var(--bg)), color-mix(in srgb, var(--accent-2) 28%, var(--bg)), color-mix(in srgb, var(--accent) 22%, var(--bg)));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.cheer-text {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.2vw, 1.32rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #fff, var(--accent), var(--accent-amber), #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="light"] .cheer-text {
+  background: linear-gradient(90deg, #0f172a, #0284c7, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cheer-sparkle {
+  color: var(--accent-amber);
+  font-size: 1rem;
+}
+
 /* Navbar */
 .navbar {
   position: sticky;
